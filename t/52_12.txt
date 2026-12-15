@@ -1,0 +1,21 @@
+FM|101300|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|103800|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|104500|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|104600|104.6 RTL Dance-Hits|104.6 RTL Dance-Hits||DE|52.49282|13.36761|0|Unlimited|b9189a08-884a-4b65-b7bd-4db3d1479187|dance
+FM|104900|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|105100|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|105400|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|105800|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|106000|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|106900|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|107300|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|107700|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|88700|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|91400|Berliner Rundfunk 91.4 - Ostrock & Pop|Berliner Rundfunk 91.4 - Ostrock & Pop||DE|52.47391|13.33363|0|Unlimited|40e63764-adec-4e81-978b-f7bda48795c0|rock
+FM|91600|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|92900|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|93800|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|94000|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|94900|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|97000|Schlager Radio|Schlager Radio|Berlin|DE|52.51667|13.38333|0|Unlimited|d84ccdb0-8762-456f-b9e6-df77fe008d14
+FM|98200|98.2 Radio Paradiso|98.2 Radio Paradiso||DE|52.41832|13.16426|0|Unlimited|64512383-0fd7-44b3-8c77-63035da01938|pop
