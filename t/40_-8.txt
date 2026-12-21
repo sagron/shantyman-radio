@@ -1,0 +1,8 @@
+FM|106900|Rádio Fronteira|Rádio Fronteira||PT|40.60160|-6.83081|0|Unlimited|bba00123-d638-4c4c-891a-1f6520320fcb
+FM|87600|Rádio Imagem 87.6|Rádio Imagem 87.6||PT|40.65800|-7.48810|0|Unlimited|6205e661-705d-4d6b-b871-e75a17c4fba2
+FM|87700|Rádio Voz da Raia 87.7|Rádio Voz da Raia 87.7||PT|40.16800|-7.17360|0|Unlimited|de6a226b-e59f-4c0f-91b1-5a0edbc3f8ea
+FM|89900|Alive FM 89.9|Alive FM 89.9||PT|40.74260|-7.73370|0|Unlimited|73a2bef5-fe40-4a84-97e0-4f4bc953aff3
+FM|95600|Rádio Clube da Covilhã 95.6|Rádio Clube da Covilhã 95.6||PT|40.25600|-7.49990|0|Unlimited|2dec0803-c02a-4e85-8d98-54515cba97a2
+FM|95900|Rádio Torre de Moncorvo 95.9|Rádio Torre de Moncorvo 95.9||PT|41.17390|-7.05260|0|Unlimited|80e95e11-c32f-4fa6-af80-6abb9d5c93ec
+FM|96800|Estação Diária Rádio, Viseu – 96.8 FM|Estação Diária Rádio, Viseu – 96.8 FM||PT|40.64319|-7.91136|0|Unlimited|d132682d-bc0a-4608-82d4-9e293b5b1e9a
+FM|98700|RDS Beira Baixa 98.7|RDS Beira Baixa 98.7||PT|40.03890|-7.11470|0|Unlimited|14010884-c57a-4732-96b1-de33f5cc1e8a

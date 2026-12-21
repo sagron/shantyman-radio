@@ -1,0 +1,4 @@
+FM|104600|Ràdio Cornellà|Ràdio Cornellà|Cornellà de Llobregat|ES|41.36032|2.07261|0|Unlimited|963e31f9-0601-11e8-ae97-52543be04c81
+FM|107400|Radio SantVi 107.4FM|Radio SantVi 107.4FM||ES|41.57808|2.51175|0|Unlimited|dd39399b-e164-4e98-be93-58a4b0011691
+FM|88000|Ona Mar 88.0 FM|Ona Mar 88.0 FM||ES|41.44172|2.22002|0|Unlimited|920218c1-bb5b-45a6-ac24-6eb02594e4a2|pop
+FM|91200|Ràdio Arenys|Ràdio Arenys|Arenys de Mar|ES|41.58194|2.55028|0|Unlimited|963e79e2-0601-11e8-ae97-52543be04c81

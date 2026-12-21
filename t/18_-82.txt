@@ -1,0 +1,3 @@
+FM|103100|Bobo 103.1 FM|Bobo 103.1 FM||KY|19.29363|-81.37255|0|Unlimited|8154d460-7fc1-4a43-bd69-3d585fa4cc93|community,news,talk
+FM|106100|106.1 KISS FM|106.1 KISS FM||KY|19.30001|-81.37480|0|Unlimited|c5512b67-c624-46bd-ba38-16bfce289a34|pop
+FM|94900|Rewind 94.9|Rewind 94.9||KY|19.29365|-81.37249|0|Unlimited|396507bc-ad96-4057-bde5-dc6688226b5d|oldies

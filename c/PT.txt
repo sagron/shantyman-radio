@@ -1,0 +1,42 @@
+FM|100100|Rádio Dom Fuas 100.1|Rádio Dom Fuas 100.1||PT|39.60180|-8.81970|0|Unlimited|7135b100-4a27-4c61-a6c6-46294f7751c7|pop
+FM|100500|Canal FM 100.5|Canal FM 100.5||PT|39.39990|-8.22450|0|Unlimited|56c616a8-29f5-411a-bc5b-d74ac58548f9
+FM|101000|Rádio Popular 101.0 FM (Madeira)|Rádio Popular 101.0 FM (Madeira)||PT|32.64746|-16.97499|0|Unlimited|66cbd87a-d1ef-48c5-ad70-89217c2451ab|pop
+FM|101100|Rádio Clube de Angra 101.1|Rádio Clube de Angra 101.1||PT|38.65590|-27.22620|0|Unlimited|ab0ba0e3-4e96-4740-93ce-853af9f50a2d
+FM|102400|Rádio Cávado 102.4|Rádio Cávado 102.4||PT|41.53620|-8.61180|0|Unlimited|23ba06c1-e60d-46ed-b56e-6ee6d8c5652f|news
+FM|102600|OXIGÉNIO 102.6 FM|OXIGÉNIO 102.6 FM||PT|38.70248|-9.21216|0|Unlimited|42c17a78-76d2-4c25-9350-ad8b6df014c3
+FM|103200|Rádio Clube Asas do Atlântico 103.2|Rádio Clube Asas do Atlântico 103.2||PT|36.97180|-25.17030|0|Unlimited|684421b7-1f0e-4af3-a7c3-008da160226b
+FM|103200|Rádio Telefonia do Alentejo 103.2|Rádio Telefonia do Alentejo 103.2||PT|38.57080|-7.90930|0|Unlimited|337cb1bb-4f32-478b-80c6-8cdbd0f39c37
+FM|103900|Sesimbra FM 103.9|Sesimbra FM 103.9||PT|38.44370|-9.09960|0|Unlimited|da5c5ad4-b986-4efd-9a58-64cec1022191
+FM|104500|Rádio Voz da Planície 104.5|Rádio Voz da Planície 104.5||PT|38.01600|-7.86580|0|Unlimited|d4211acb-8ae8-4eb0-919c-bfbd8a62c26e|news
+FM|104600|Hiper FM|Hiper FM|Rio Maior|PT|39.33333|-8.93333|0|Unlimited|9618e6cb-0601-11e8-ae97-52543be04c81|pop
+FM|105400|105.4 Cascais - O Rock da Linha|105.4 Cascais - O Rock da Linha||PT|38.73401|-9.39569|0|Unlimited|7b6c8b15-4fa1-4a11-a737-d34a8b428151|rock
+FM|106200|Rádio Caminha 106.2|Rádio Caminha 106.2||PT|41.87410|-8.83720|0|Unlimited|60954678-c39e-4ca2-8fac-6ab64c5ea267
+FM|106900|Rádio Fronteira|Rádio Fronteira||PT|40.60160|-6.83081|0|Unlimited|bba00123-d638-4c4c-891a-1f6520320fcb
+FM|87600|Rádio Imagem 87.6|Rádio Imagem 87.6||PT|40.65800|-7.48810|0|Unlimited|6205e661-705d-4d6b-b871-e75a17c4fba2
+FM|87700|Rádio Voz da Raia 87.7|Rádio Voz da Raia 87.7||PT|40.16800|-7.17360|0|Unlimited|de6a226b-e59f-4c0f-91b1-5a0edbc3f8ea
+FM|88600|Rádio Jornal de Setúbal 88.6|Rádio Jornal de Setúbal 88.6||PT|38.53560|-8.89370|0|Unlimited|76619bd6-1d18-4cd9-b9b3-e79643e57f1f|news
+FM|89900|Alive FM 89.9|Alive FM 89.9||PT|40.74260|-7.73370|0|Unlimited|73a2bef5-fe40-4a84-97e0-4f4bc953aff3
+FM|90200|Rádio Voz da Ria 90.2|Rádio Voz da Ria 90.2||PT|40.75230|-8.57030|0|Unlimited|58a33f04-3e90-45ec-bd35-6db152844be3|news
+FM|91200|RCS 91.2 FM Lisboa|RCS 91.2 FM Lisboa||PT|39.39990|-8.22450|0|Unlimited|4cc77d2e-681b-4fc1-90b0-1469ea6f6fa7
+FM|91600|Rádio Praia 91.6|Rádio Praia 91.6||PT|33.06340|-16.33100|0|Unlimited|db459b64-cee1-48e6-bf50-cc247cd9bd49
+FM|91800|Rádio Clube de Penafiel 91.8|Rádio Clube de Penafiel 91.8||PT|41.20640|-8.28080|0|Unlimited|ffae015c-9d6a-48f5-8b07-27b448abb39e
+FM|91900|Radio Barcelos FM 91.9|Radio Barcelos FM 91.9||PT|39.39990|-8.22450|0|Unlimited|917a3943-cca5-446f-be5c-b407cabf0cbf
+FM|92000|Rádio Sintonia Feirense 92.0|Rádio Sintonia Feirense 92.0||PT|40.93960|-8.53910|0|Unlimited|c04d5da1-87a7-4942-b509-517e3be124c5
+FM|92200|RDS Ribatejo 92.2|RDS Ribatejo 92.2||PT|39.06970|-8.86870|0|Unlimited|5e1bfa2e-571a-4e8f-85f4-266a80c93c24
+FM|92800|Rádio Planície 92.8|Rádio Planície 92.8||PT|38.14100|-7.45010|0|Unlimited|2aeead6b-d32e-4e47-ac67-b45c7d867077
+FM|93800|Rádio Borba 93.8|Rádio Borba 93.8||PT|38.80630|-7.45480|0|Unlimited|57562bd9-c94e-4d38-8d5b-14dd71f36067
+FM|93900|Rádio TDS - Telefonia do Sul 93.9|Rádio TDS - Telefonia do Sul 93.9||PT|38.37300|-8.51230|0|Unlimited|915f71da-9670-4c98-bf5a-790163c457ea
+FM|94200|RDS Oeste 94.2|RDS Oeste 94.2||PT|39.24360|-9.10310|0|Unlimited|4f133866-c852-4079-b9ad-1f2c23367ab1
+FM|94600|VFM 94.6|VFM 94.6||PT|40.71113|-8.06586|0|Unlimited|6aa4ea78-cef7-437f-9715-dee1e737c75f
+FM|94700|RVS - Rádio Voz do Sorraia 94.7|RVS - Rádio Voz do Sorraia 94.7||PT|38.96290|-8.52030|0|Unlimited|39b39e75-07e1-44de-a410-198596c16b95
+FM|95600|Rádio Clube da Covilhã 95.6|Rádio Clube da Covilhã 95.6||PT|40.25600|-7.49990|0|Unlimited|2dec0803-c02a-4e85-8d98-54515cba97a2
+FM|95900|Rádio Sines 95.9|Rádio Sines 95.9||PT|37.95840|-8.86260|0|Unlimited|1b85040d-c575-40ce-8741-2839cd8d5099
+FM|95900|Rádio Torre de Moncorvo 95.9|Rádio Torre de Moncorvo 95.9||PT|41.17390|-7.05260|0|Unlimited|80e95e11-c32f-4fa6-af80-6abb9d5c93ec
+FM|96200|Rádio Regional do Centro|Rádio Regional do Centro||PT|40.20453|-8.42239|0|Unlimited|1a8eb26c-a44c-47fc-815d-8ce2a225eb0d|news,pop
+FM|96800|Estação Diária Rádio, Viseu – 96.8 FM|Estação Diária Rádio, Viseu – 96.8 FM||PT|40.64319|-7.91136|0|Unlimited|d132682d-bc0a-4608-82d4-9e293b5b1e9a
+FM|98700|RDS Beira Baixa 98.7|RDS Beira Baixa 98.7||PT|40.03890|-7.11470|0|Unlimited|14010884-c57a-4732-96b1-de33f5cc1e8a
+FM|98900|Radio Nova Porto 98.9FM|Radio Nova Porto 98.9FM||PT|41.15127|-8.62561|0|Unlimited|4e6095bf-bee9-4a54-a910-3e620f22c921|pop,rock
+FM|99000|RCL - Rádio Clube da Lourinhã 99.0|RCL - Rádio Clube da Lourinhã 99.0||PT|39.22040|-9.29410|0|Unlimited|96f579cd-f127-4c8b-b388-bf2e11e041da
+FM|99300|Bairrada FM 99.3|Bairrada FM 99.3||PT|40.57490|-8.43650|0|Unlimited|9e1e6fc8-d320-47e6-9618-fbb7eb66517c
+FM|99500|Paivense FM 99.5|Paivense FM 99.5||PT|41.04100|-8.26330|0|Unlimited|6142c876-dc2e-4cb9-897d-183bd6019baa
+FM|99600|Rádio Barca 99.6|Rádio Barca 99.6||PT|39.39990|-8.22450|0|Unlimited|8d1310f1-1474-4a3f-90db-0d73bc645b19

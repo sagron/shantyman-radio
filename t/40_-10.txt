@@ -1,0 +1,10 @@
+FM|102400|Rádio Cávado 102.4|Rádio Cávado 102.4||PT|41.53620|-8.61180|0|Unlimited|23ba06c1-e60d-46ed-b56e-6ee6d8c5652f|news
+FM|106200|Rádio Caminha 106.2|Rádio Caminha 106.2||PT|41.87410|-8.83720|0|Unlimited|60954678-c39e-4ca2-8fac-6ab64c5ea267
+FM|90200|Rádio Voz da Ria 90.2|Rádio Voz da Ria 90.2||PT|40.75230|-8.57030|0|Unlimited|58a33f04-3e90-45ec-bd35-6db152844be3|news
+FM|91800|Rádio Clube de Penafiel 91.8|Rádio Clube de Penafiel 91.8||PT|41.20640|-8.28080|0|Unlimited|ffae015c-9d6a-48f5-8b07-27b448abb39e
+FM|92000|Rádio Sintonia Feirense 92.0|Rádio Sintonia Feirense 92.0||PT|40.93960|-8.53910|0|Unlimited|c04d5da1-87a7-4942-b509-517e3be124c5
+FM|94600|VFM 94.6|VFM 94.6||PT|40.71113|-8.06586|0|Unlimited|6aa4ea78-cef7-437f-9715-dee1e737c75f
+FM|96200|Rádio Regional do Centro|Rádio Regional do Centro||PT|40.20453|-8.42239|0|Unlimited|1a8eb26c-a44c-47fc-815d-8ce2a225eb0d|news,pop
+FM|98900|Radio Nova Porto 98.9FM|Radio Nova Porto 98.9FM||PT|41.15127|-8.62561|0|Unlimited|4e6095bf-bee9-4a54-a910-3e620f22c921|pop,rock
+FM|99300|Bairrada FM 99.3|Bairrada FM 99.3||PT|40.57490|-8.43650|0|Unlimited|9e1e6fc8-d320-47e6-9618-fbb7eb66517c
+FM|99500|Paivense FM 99.5|Paivense FM 99.5||PT|41.04100|-8.26330|0|Unlimited|6142c876-dc2e-4cb9-897d-183bd6019baa
