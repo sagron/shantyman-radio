@@ -63,6 +63,10 @@ board_t          = 12.7;  // MEASURE: baffle board thickness (1/2" ply or MDF)
 inset            = true;
 board_hole_d     = 139.7; // the round hole in the board: 5-1/2"
 collar_fit       = 0.4;   // clearance all round between the collar and the hole
+flare            = true;  // widen the sound tunnel toward the front, like a short horn: a straight
+                          // tube in front of the cone (up to ~55 mm deep on one side) colours the
+                          // treble and narrows the spread; the flare starts past the screw inserts
+flare_wall       = 2.5;   // collar wall left at the front, at its thinnest
 
 $fn = 120;
 
@@ -95,8 +99,18 @@ module body() {
   translate([-plate_size / 2, -plate_size / 2, -plate_t]) cube([plate_size, plate_size, plate_t]);
 }
 
+// Where the driver's axis comes out of the collar's front, and the flare's radius there.
+exit = (collar_h / d[2]) * d;
+flare_r = (board_hole_d / 2 - collar_fit) - flare_wall - sqrt(exit[0] * exit[0] + exit[1] * exit[1]);
+module flare_cut() {
+  if (inset && flare) hull() {
+    translate(P + (insert_depth + 2) * d) aimed() cylinder(d = opening_d + tunnel_extra, h = 0.01);
+    translate([exit[0], exit[1], collar_h - 0.01]) cylinder(r = flare_r, h = 1.02);
+  }
+}
 module holes() {
   tunnel();
+  flare_cut();
   // driver screws: heat-set inserts into the angled face
   translate(P) aimed()
     for (i = [0 : bolt_count - 1])
@@ -117,6 +131,7 @@ if (wall < 2) echo(str("WARNING: only ", wall, " mm between the screw holes and 
 tunnel_reach = board_t * sqrt(1 - d[2] * d[2]) / d[2] + (opening_d + tunnel_extra) / 2 / d[2];
 collar_wall = (board_hole_d / 2 - collar_fit) - tunnel_reach;
 if (inset) echo(str("Collar wall at its thinnest: ", collar_wall, " mm"));
+if (inset && flare) echo(str("Sound opening at the board's front: ", 2 * flare_r, " mm (", opening_d + tunnel_extra, " at the driver)"));
 if (inset && collar_wall < 2.5) echo("WARNING: the collar is too thin there: make board_hole_d bigger");
 
 module handed() { if (side == "left") mirror([1, 0, 0]) children(); else children(); }

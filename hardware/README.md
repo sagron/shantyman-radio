@@ -34,6 +34,12 @@ aim (a picture, not a part):
 | **Front (grille side)** | **Mount, driver side** | **Mount, board side** |
 | ![Front](img/speaker_board_front.png) | ![Driver side](img/speaker_mount_driver_side.png) | ![Board side](img/speaker_mount_board_side.png) |
 
+Cut through the right-hand driver (listener to the left): the sound tunnel widens from 110 mm at the
+driver to about 126 mm at the board's front, like a short horn, so the deep side of the angled
+mount doesn't act as a tube in front of the cone.
+
+![Cutaway](img/speaker_mount_cutaway.png)
+
 Command line:
 
 ```
