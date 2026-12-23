@@ -1,7 +1,7 @@
 # Shantyman — controller firmware for a Philco radio refit
 
 ESP32-P4 firmware (Waveshare ESP32-P4-WIFI6-DEV-KIT or ESP32-P4-WIFI6-POE-ETH) for a 1946 Philco 46-1209 radio-phonograph console rebuilt with modern
-hardware: WiiM Amp Pro, Fosi TP-02 sub amp, AT-LP70X turntable, the original pushbuttons
+hardware: WiiM Amp Pro, SVS 3000 Micro powered sub, AT-LP70X turntable, the original pushbuttons
 and knobs, a motor-driven dial pointer and RGBW dial lights.
 
 **Stage 1 (this code):** the AM, SW and FM buttons and the tuning dial play internet streams.
@@ -700,8 +700,8 @@ backwards needs Reversed ticked in LED layout. With
 FM, where both scales light, each scale runs the effect on its own.
 
 Music effects need the ESP32 to hear the audio, which the WiiM doesn't report, so a PCM1808
-ADC board (I2S: MCLK GPIO1, BCK 2, LRCK 21, OUT 38; straps FMT, MD0, MD1 to GND) reads line
-level. Its left input takes the WiiM's sub out, split off the Fosi feed with an RCA Y — bass
+ADC board (I2S: MCLK GPIO 3, BCK 4, LRCK 5, OUT 6; straps FMT, MD0, MD1 to GND) reads line
+level. Its left input takes the WiiM's sub out, split off the SVS feed with an RCA Y — bass
 for the beat and loudness. Its right input is optional: full range from a speaker-level to
 line-level converter on the speaker outputs, which makes the spectrum span the whole range
 (without it, the spectrum only shows what's in the sub signal). Automatic gain keeps the
