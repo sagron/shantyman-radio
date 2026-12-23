@@ -192,7 +192,7 @@ shaft turn**. `DIAL_TRAVEL_STEPS` is set during calibration.
 ## Dial lights
 
 ```
-ESP32 GPIO 23 ──► 74AHCT125 pin 2 (1A)
+ESP32 GPIO 27 ──► 74AHCT125 pin 2 (1A)   (header pin 37)
                   74AHCT125 pin 1 (1OE) ── GND
                   74AHCT125 pin 3 (1Y) ── 330 Ω ──► strip DIN
                   74AHCT125 pin 14 (VCC) ── 5V, pin 7 (GND) ── GND
