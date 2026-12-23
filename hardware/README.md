@@ -11,32 +11,34 @@ The `.stl` files here are built from the placeholder values: **measure before pr
 | `switch_plate.scad` | Plate for 5 Kailh Box switches behind the key bank | 1 | `key_pitch` (key centre spacing), `key_offset_y` |
 | `stem_cap.scad` | Adapter from the switch stem to the original key; skirt is the ~3 mm hard stop | 5 + spares | `pusher_h`, `style` (pad or socket), `stem_above_housing` |
 | `encoder_bracket.scad` | Holds an EC11 encoder in line with an original knob shaft | 4 | `shaft_height`, `tab_offset` |
-| `speaker_baffle_mount.scad` | Angled mount for a Dayton PA130-8 on the back of the speaker board: aims it up at seated ears and out | 1 right + 1 left | `speaker_height`, `ear_height`, `listen_distance`, `bolt_circle_d`, `opening_d`, `board_t` |
+| `speaker_baffle_mount.scad` | Angled mount for a Dayton PA130-8, inset into the speaker board: aims it up at seated ears and out | 1 right + 1 left | `speaker_height`, `ear_height`, `listen_distance`, `bolt_circle_d`, `frame_d`, `flange_t`, `board_t` |
 
 Print in PETG. Plate: flat, 100% infill around the cutouts. Stem caps: upright, 0.12–0.16 mm
 layers; print one, check it presses onto a switch snugly (raise or lower `fit`), then print
 the rest. Brackets: base flat on the bed.
-Speaker mounts: the collar (board side) down on the bed, with supports under the plate touching
-the build plate only; 4 perimeters, 30%+ infill, M4 heat-set inserts for the driver screws, foam
-gasket tape between the plate and the board and between the driver and the mount. The angle is
-worked out from where you sit (the render prints it). The Philco's speaker board has the original
-speaker's 10.75" hole, so cut a new board the same size (15.25" x 12.25", 1/2" ply or MDF) with two
-5-1/2" round holes: each mount's collar fills one, flush with the front, with the angled sound
-tunnel inside it. `speaker_board_pattern.svg` is the full-size pattern with both holes and the
-screw marks (print 1:1, seen from the front). `inset = false` gives a plain plate and an oval hole
-instead.
+Speaker mounts: the collar (board side) down on the bed, with supports touching the build plate
+only (under the plate, and the angled seat inside the pocket); 4 perimeters, 30%+ infill, M4
+heat-set inserts for the driver screws, foam gasket tape between the plate and the board and under
+the driver's flange. The angle is worked out from where you sit (the render prints it). The
+Philco's speaker board has the original speaker's 10.75" hole, so cut a new board the same size
+(15.25" x 12.25", 1/2" ply or MDF) with two 6-1/4" round holes. Each mount screws to the back of
+the board with its collar filling a hole, flush with the front, and the driver drops in from the
+front into an angled pocket in the collar: the near edge of its frame is flush with the board's
+front, so nothing sticks out into the grille cloth and the cone is as far forward as it can be
+(its lip is 4-38 mm behind the front, against 28-63 mm screwed on behind). `load = "back"` is that
+older layout, in a 5-1/2" hole. `speaker_board_pattern.svg` is the full-size pattern with both
+holes and the screw marks (print 1:1, seen from the front).
 `speaker_assembly_view.scad` draws the board put together, with a red arrow along each driver's
 aim (a picture, not a part):
 
 | Behind the board | Side (listener to the left) | From above (listener at the bottom) |
 |---|---|---|
 | ![Back](img/speaker_board_back.png) | ![Side](img/speaker_board_side.png) | ![Top](img/speaker_board_top.png) |
-| **Front (grille side)** | **Mount, driver side** | **Mount, board side** |
+| **Front (grille side)** | **Mount, back** | **Mount, front: the driver's pocket** |
 | ![Front](img/speaker_board_front.png) | ![Driver side](img/speaker_mount_driver_side.png) | ![Board side](img/speaker_mount_board_side.png) |
 
-Cut through the right-hand driver (listener to the left): the sound tunnel widens from 110 mm at the
-driver to about 126 mm at the board's front, like a short horn, so the deep side of the angled
-mount doesn't act as a tube in front of the cone.
+Cut through the right-hand driver (listener to the left): the frame sits in the angled pocket with
+its near edge at the board's front, and the opening widens from the frame to the collar's front.
 
 ![Cutaway](img/speaker_mount_cutaway.png)
 

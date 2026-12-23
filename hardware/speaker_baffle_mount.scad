@@ -2,10 +2,11 @@
 // out to the side, from the flat baffle board behind the grille cloth.
 //
 // It mounts on the BACK of the baffle, so nothing comes forward into the grille cloth: the plate's
-// flat face screws to the back of the board, and the driver screws to the angled face from behind
-// (with its front facing forward through the mount). The board needs a hole where the sound comes
-// through: print part = "template" (a 2D outline, 1:1) and cut along it. The hole is a little oval
-// because the driver looks through the board at an angle.
+// flat face screws to the back of the board, and a collar on its front fills a round hole in the
+// board, flush with the board's front. The driver drops in from the FRONT into an angled pocket in
+// the collar: the near edge of its frame is flush with the board's front and the rest angles back,
+// so its cone is as close to the front as it can be with nothing sticking out (load = "back" is the
+// older layout: the driver screwed on from behind, looking through a tunnel 28-63 mm long).
 //
 // The Philco's speaker board (15.25" x 12.25") has the original speaker's 10.75" hole in the middle,
 // which leaves no wood for these plates: cut a new board the same size (1/2" birch ply or MDF, the
@@ -29,6 +30,8 @@ toe_out          = 12;    // degrees outward for aim = "wide" (8-15 sensible; mo
                           // drivers are close together, as on this board)
 tilt_override    = 0;     // degrees up; 0 = work it out from the heights and distance
 
+load             = "front"; // "front": the driver sits in an angled pocket, its rim at the board's
+                           // front; "back": it screws on behind the mount (a longer tunnel)
 side             = "right"; // "right" or "left", as you face the radio
 part             = "mount"; // "mount"; "template" (one cutout, 1:1, export as SVG/DXF); or "board"
                            // (the whole new board with both cutouts and the screw marks)
@@ -42,6 +45,8 @@ opening_d        = 108;   // MEASURE: inside of the frame's front lip (the surro
                           // (Dayton's 112 mm cutout is for the basket, through a flat board)
 frame_d          = 132;   // across the frame
 bolt_circle_d    = 122;   // MEASURE: centre to centre of opposite mounting holes
+flange_t         = 5;     // MEASURE: thickness of the frame's flange (front lip to the back of the flange)
+basket_d         = 112;   // the basket behind the flange (Dayton's cutout)
 bolt_count       = 4;
 bolt_angle       = 45;    // turn the hole pattern (degrees) so the terminals point where you want
 insert_d         = 5.6;   // hole for an M4 heat-set insert (or 3.2 for a #6 screw straight in)
@@ -50,23 +55,25 @@ insert_depth     = 8;
 // ---- Mount ----
 seat_margin      = 6;     // solid ring around the frame on the angled face
 min_thickness    = 11;    // thinnest point between the angled face and the baffle
-plate_size       = 170;   // square plate against the baffle (two fit side by side on the board)
+plate_size       = 184;   // square plate against the baffle (two fit side by side on the board,
+                          // 6 mm apart; it has to reach well past the 6-1/4" hole)
 plate_t          = 5;
 plate_screw_d    = 4.5;   // #8 wood screws into the board
 plate_screw_inset = 9;    // from the plate's edge to the screw centre
 tunnel_extra     = 2;     // sound tunnel this much wider than the opening
 board_t          = 12.7;  // MEASURE: baffle board thickness (1/2" ply or MDF)
-// Inset: a collar on the plate's front fills a ROUND hole in the board, flush with its front, with
-// the angled sound tunnel inside it. The board only needs a 5-1/2" hole (hole saw or circle jig),
-// the mount centres itself in it, and the sound path is smooth all the way through. Off: the
-// board gets the oval hole instead (part = "template").
+// Inset: a collar on the plate's front fills a ROUND hole in the board, flush with its front. The
+// board only needs a round hole (hole saw or circle jig) and the mount centres itself in it. The
+// front-loaded driver has to pass through the hole at its angle, which takes 6-1/4" (load = "back"
+// works in 5-1/2", 139.7). Off (load = "back" only): the board gets an oval hole (part = "template").
 inset            = true;
-board_hole_d     = 139.7; // the round hole in the board: 5-1/2"
+board_hole_d     = 158.75; // the round hole in the board: 6-1/4"
 collar_fit       = 0.4;   // clearance all round between the collar and the hole
 flare            = true;  // widen the sound tunnel toward the front, like a short horn: a straight
                           // tube in front of the cone (up to ~55 mm deep on one side) colours the
                           // treble and narrows the spread; the flare starts past the screw inserts
 flare_wall       = 2.5;   // collar wall left at the front, at its thinnest
+pocket_fit       = 0.75;  // clearance all round the driver's frame in its pocket
 
 $fn = 120;
 
@@ -82,24 +89,39 @@ d  = [sin(toe) * cos(tilt), sin(tilt), cos(toe) * cos(tilt)];  // that direction
 seat_r = frame_d / 2 + seat_margin;
 // The angled face (perpendicular to d) sits far enough back that its nearest point is min_thickness
 // behind the board, and its centre is on the axis through the middle of the plate.
-h0 = min_thickness + seat_r * sqrt(1 - d[2] * d[2]);
+// Front: the seat sits so the nearest edge of the frame's front lip is flush with the collar's front.
+front = load == "front" && inset;
+sn = sqrt(1 - d[2] * d[2]);  // how far the angled face leans away from the board's plane (sine)
+collar_h = board_t - 0.5;  // stops just short of the board's front, so it never pokes out
+h0 = front ? -(collar_h - flange_t * d[2] - (frame_d / 2 + pocket_fit) * sn)
+           : min_thickness + seat_r * sn;
 L  = h0 / d[2];
-P  = -L * d;
+P  = -L * d;  // the centre of the face the driver's flange sits on
+back_t = insert_depth + 3;  // front loading: solid behind the seat for the screw inserts
 
 module seat_disc() { translate(P) aimed() cylinder(r = seat_r, h = 0.01); }
 module tunnel() { aimed() translate([0, 0, -400]) cylinder(d = opening_d + tunnel_extra, h = 800); }
 
-collar_h = board_t - 0.5;  // stops just short of the board's front, so it never pokes out
+collar_r = board_hole_d / 2 - collar_fit;
 module body() {
-  if (inset) cylinder(d = board_hole_d - 2 * collar_fit, h = collar_h);
-  hull() {
+  if (inset) cylinder(r = collar_r, h = collar_h);
+  if (front)
+    // the block behind the seat, kept inside the collar where it's in the board
+    intersection() {
+      hull() {
+        translate([0, 0, -plate_t]) cylinder(r = seat_r, h = plate_t);
+        translate(P - back_t * d) aimed() cylinder(r = seat_r, h = back_t);
+      }
+      union() { translate([-500, -500, -500]) cube([1000, 1000, 500]); cylinder(r = collar_r, h = collar_h); }
+    }
+  else hull() {
     translate([0, 0, -plate_t]) cylinder(r = seat_r, h = plate_t);
     seat_disc();
   }
   translate([-plate_size / 2, -plate_size / 2, -plate_t]) cube([plate_size, plate_size, plate_t]);
 }
 
-// Where the driver's axis comes out of the collar's front, and the flare's radius there.
+// load = "back": where the driver's axis comes out of the collar's front, and the flare's radius there.
 exit = (collar_h / d[2]) * d;
 flare_r = (board_hole_d / 2 - collar_fit) - flare_wall - sqrt(exit[0] * exit[0] + exit[1] * exit[1]);
 module flare_cut() {
@@ -108,14 +130,26 @@ module flare_cut() {
     translate([exit[0], exit[1], collar_h - 0.01]) cylinder(r = flare_r, h = 1.02);
   }
 }
+// Front loading: the pocket the frame slides into (straight in along the aim), the opening in
+// front of it widening to the collar's front, and the basket's hole out the back.
+pocket_r = frame_d / 2 + pocket_fit;
+module front_cuts() {
+  translate(P) aimed() cylinder(r = pocket_r, h = 200);
+  hull() {
+    translate(P) aimed() cylinder(r = pocket_r, h = 0.01);
+    translate([0, 0, collar_h - 0.01]) cylinder(r = collar_r - flare_wall, h = 1.02);
+  }
+  translate(P) aimed() translate([0, 0, -200]) cylinder(d = basket_d, h = 200.01);
+}
 module holes() {
-  tunnel();
-  flare_cut();
-  // driver screws: heat-set inserts into the angled face
+  if (front) front_cuts();
+  else { tunnel(); flare_cut(); }
+  // driver screws: heat-set inserts into the angled face (front loading: from the seat, backward)
   translate(P) aimed()
     for (i = [0 : bolt_count - 1])
       rotate([0, 0, bolt_angle + i * 360 / bolt_count])
-        translate([bolt_circle_d / 2, 0, -1]) cylinder(d = insert_d, h = insert_depth + 1, $fn = 32);
+        if (front) translate([bolt_circle_d / 2, 0, -insert_depth]) cylinder(d = insert_d, h = insert_depth + 0.01, $fn = 32);
+        else translate([bolt_circle_d / 2, 0, -1]) cylinder(d = insert_d, h = insert_depth + 1, $fn = 32);
   // plate screws, countersunk from the back
   for (sx = [-1, 1], sy = [-1, 1])
     translate([sx * (plate_size / 2 - plate_screw_inset), sy * (plate_size / 2 - plate_screw_inset), 0]) {
@@ -125,14 +159,26 @@ module holes() {
 }
 
 module mount() { difference() { body(); holes(); } }
-wall = bolt_circle_d / 2 - insert_d / 2 - (opening_d + tunnel_extra) / 2;
-if (wall < 2) echo(str("WARNING: only ", wall, " mm between the screw holes and the sound tunnel"));
+wall = front ? bolt_circle_d / 2 - insert_d / 2 - basket_d / 2
+             : bolt_circle_d / 2 - insert_d / 2 - (opening_d + tunnel_extra) / 2;
+if (wall < 2) echo(str("WARNING: only ", wall, " mm between the screw holes and the ", front ? "basket hole" : "sound tunnel"));
+if (front) {
+  // the frame slides in along the aim: how close its path comes to the collar's edge, in the board
+  reach = max([for (a = [0 : 2 : 358], k = [0 : 40]) let(
+      q = P + pocket_r * [cos(a) * cos(toe) - sin(a) * sin(tilt) * sin(toe), sin(a) * cos(tilt), -cos(a) * sin(toe) - sin(a) * sin(tilt) * cos(toe)] + k * 1.5 * d)
+    if (q[2] >= 0 && q[2] <= collar_h) sqrt(q[0] * q[0] + q[1] * q[1])]);
+  echo(str("Collar wall beside the driver's frame: ", collar_r - reach, " mm"));
+  if (collar_r - reach < 2) echo("WARNING: the frame won't pass through: make board_hole_d bigger");
+  lip = P + flange_t * d;
+  echo(str("Driver's lip behind the board's front: ", board_t - lip[2] - opening_d / 2 * sn, " to ", board_t - lip[2] + opening_d / 2 * sn, " mm"));
+}
 // The tunnel drifts off centre through the board: at the board's front it reaches this far out.
 tunnel_reach = board_t * sqrt(1 - d[2] * d[2]) / d[2] + (opening_d + tunnel_extra) / 2 / d[2];
 collar_wall = (board_hole_d / 2 - collar_fit) - tunnel_reach;
-if (inset) echo(str("Collar wall at its thinnest: ", collar_wall, " mm"));
-if (inset && flare) echo(str("Sound opening at the board's front: ", 2 * flare_r, " mm (", opening_d + tunnel_extra, " at the driver)"));
-if (inset && collar_wall < 2.5) echo("WARNING: the collar is too thin there: make board_hole_d bigger");
+if (inset && !front) echo(str("Collar wall at its thinnest: ", collar_wall, " mm"));
+if (inset && !front && flare) echo(str("Sound opening at the board's front: ", 2 * flare_r, " mm (", opening_d + tunnel_extra, " at the driver)"));
+if (inset && !front && collar_wall < 2.5) echo("WARNING: the collar is too thin there: make board_hole_d bigger");
+if (load == "front" && !inset) echo("WARNING: load = \"front\" needs inset = true: using the back layout");
 
 module handed() { if (side == "left") mirror([1, 0, 0]) children(); else children(); }
 
