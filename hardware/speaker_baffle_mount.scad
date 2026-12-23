@@ -55,8 +55,14 @@ plate_t          = 5;
 plate_screw_d    = 4.5;   // #8 wood screws into the board
 plate_screw_inset = 9;    // from the plate's edge to the screw centre
 tunnel_extra     = 2;     // sound tunnel this much wider than the opening
-board_t          = 12.7;  // MEASURE: baffle board thickness (1/2" ply or MDF) (the hole must clear the angled path
-                          // through the whole board, so it's wider than at the back face alone)
+board_t          = 12.7;  // MEASURE: baffle board thickness (1/2" ply or MDF)
+// Inset: a collar on the plate's front fills a ROUND hole in the board, flush with its front, with
+// the angled sound tunnel inside it. The board only needs a 5-1/2" hole (hole saw or circle jig),
+// the mount centres itself in it, and the sound path is smooth all the way through. Off: the
+// board gets the oval hole instead (part = "template").
+inset            = true;
+board_hole_d     = 139.7; // the round hole in the board: 5-1/2"
+collar_fit       = 0.4;   // clearance all round between the collar and the hole
 
 $fn = 120;
 
@@ -79,7 +85,9 @@ P  = -L * d;
 module seat_disc() { translate(P) aimed() cylinder(r = seat_r, h = 0.01); }
 module tunnel() { aimed() translate([0, 0, -400]) cylinder(d = opening_d + tunnel_extra, h = 800); }
 
+collar_h = board_t - 0.5;  // stops just short of the board's front, so it never pokes out
 module body() {
+  if (inset) cylinder(d = board_hole_d - 2 * collar_fit, h = collar_h);
   hull() {
     translate([0, 0, -plate_t]) cylinder(r = seat_r, h = plate_t);
     seat_disc();
@@ -105,16 +113,24 @@ module holes() {
 module mount() { difference() { body(); holes(); } }
 wall = bolt_circle_d / 2 - insert_d / 2 - (opening_d + tunnel_extra) / 2;
 if (wall < 2) echo(str("WARNING: only ", wall, " mm between the screw holes and the sound tunnel"));
+// The tunnel drifts off centre through the board: at the board's front it reaches this far out.
+tunnel_reach = board_t * sqrt(1 - d[2] * d[2]) / d[2] + (opening_d + tunnel_extra) / 2 / d[2];
+collar_wall = (board_hole_d / 2 - collar_fit) - tunnel_reach;
+if (inset) echo(str("Collar wall at its thinnest: ", collar_wall, " mm"));
+if (inset && collar_wall < 2.5) echo("WARNING: the collar is too thin there: make board_hole_d bigger");
 
 module handed() { if (side == "left") mirror([1, 0, 0]) children(); else children(); }
 
 // The board's view, 1:1, as seen from the FRONT of the radio: the plate's outline and screw holes
 // (for marking where it goes on the back), and the hole to cut, covering the sound path through
 // the whole thickness of the board. Tracing on the back of the board? Flip the print over.
-module hole2d() { hull() for (z = [0, board_t]) projection(cut = true) translate([0, 0, -z]) tunnel(); }
+module hole2d() {
+  if (inset) circle(d = board_hole_d);
+  else hull() for (z = [0, board_t]) projection(cut = true) translate([0, 0, -z]) tunnel();
+}
 module template() {
   difference() {
-    projection(cut = true) translate([0, 0, 0.5]) difference() { body(); holes(); }
+    projection(cut = true) translate([0, 0, 0.5]) difference() { body(); holes(); if (inset) translate([0, 0, -0.5]) cylinder(d = board_hole_d + 1, h = 1); }
     hole2d();
   }
 }
@@ -131,5 +147,6 @@ else if (part == "board")
       translate([sd * speaker_spacing / 2 + sx * (plate_size / 2 - plate_screw_inset), driver_y + sy * (plate_size / 2 - plate_screw_inset)]) circle(d = 2.5, $fn = 16);
   }
 else
-  // On the bed plate-down: flip so the board face is on the bed.
-  handed() rotate([180, 0, 0]) mount();
+  // On the bed with the board face down (the collar's front, if inset: the plate then needs
+  // supports under it, touching the build plate only).
+  handed() translate([0, 0, inset ? collar_h : 0]) rotate([180, 0, 0]) mount();

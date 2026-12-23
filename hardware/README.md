@@ -16,11 +16,15 @@ The `.stl` files here are built from the placeholder values: **measure before pr
 Print in PETG. Plate: flat, 100% infill around the cutouts. Stem caps: upright, 0.12–0.16 mm
 layers; print one, check it presses onto a switch snugly (raise or lower `fit`), then print
 the rest. Brackets: base flat on the bed.
-Speaker mounts: plate flat on the bed, 4 perimeters, 30%+ infill, M4 heat-set inserts for the
-driver screws, foam gasket tape on both faces. The angle is worked out from where you sit (the
-render prints it). The Philco's speaker board has the original speaker's 10.75" hole, so cut a new
-board the same size (15.25" x 12.25", 1/2" ply or MDF): `speaker_board_pattern.svg` is the full-size
-pattern with both holes and the screw marks (print 1:1, seen from the front).
+Speaker mounts: the collar (board side) down on the bed, with supports under the plate touching
+the build plate only; 4 perimeters, 30%+ infill, M4 heat-set inserts for the driver screws, foam
+gasket tape between the plate and the board and between the driver and the mount. The angle is
+worked out from where you sit (the render prints it). The Philco's speaker board has the original
+speaker's 10.75" hole, so cut a new board the same size (15.25" x 12.25", 1/2" ply or MDF) with two
+5-1/2" round holes: each mount's collar fills one, flush with the front, with the angled sound
+tunnel inside it. `speaker_board_pattern.svg` is the full-size pattern with both holes and the
+screw marks (print 1:1, seen from the front). `inset = false` gives a plain plate and an oval hole
+instead.
 
 Command line:
 
