@@ -25,6 +25,14 @@ speaker's 10.75" hole, so cut a new board the same size (15.25" x 12.25", 1/2" p
 tunnel inside it. `speaker_board_pattern.svg` is the full-size pattern with both holes and the
 screw marks (print 1:1, seen from the front). `inset = false` gives a plain plate and an oval hole
 instead.
+`speaker_assembly_view.scad` draws the board put together, with a red arrow along each driver's
+aim (a picture, not a part):
+
+| Behind the board | Side (listener to the left) | From above (listener at the bottom) |
+|---|---|---|
+| ![Back](img/speaker_board_back.png) | ![Side](img/speaker_board_side.png) | ![Top](img/speaker_board_top.png) |
+| **Front (grille side)** | **Mount, driver side** | **Mount, board side** |
+| ![Front](img/speaker_board_front.png) | ![Driver side](img/speaker_mount_driver_side.png) | ![Board side](img/speaker_mount_board_side.png) |
 
 Command line:
 
