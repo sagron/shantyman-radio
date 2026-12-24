@@ -49,6 +49,10 @@ flange_t         = 5;     // MEASURE: thickness of the frame's flange (front lip
 basket_d         = 112;   // the basket behind the flange (Dayton's cutout)
 bolt_count       = 4;
 bolt_angle       = 45;    // turn the hole pattern (degrees) so the terminals point where you want
+fasteners        = "bolts"; // load = "front": "bolts" (through the mount, nuts behind) or "inserts"
+bolt_d           = 4.5;   // clearance hole for the bolt: 4.5 for M4 or #8, 3.4 for M3, 2.4 for M2
+nut_room_d       = 12;    // flat spot behind the seat for the washer and nut, room for a nut driver
+seat_back        = 11;    // load = "front": solid behind the face the driver's flange sits on
 insert_d         = 5.6;   // hole for an M4 heat-set insert (or 3.2 for a #6 screw straight in)
 insert_depth     = 8;
 
@@ -71,10 +75,10 @@ board_hole_d     = 158.75; // the round hole in the board: 6-1/4"
 collar_fit       = 0.4;   // clearance all round between the collar and the hole
 flare            = true;  // widen the sound tunnel toward the front, like a short horn: a straight
                           // tube in front of the cone (up to ~55 mm deep on one side) colours the
-                          // treble and narrows the spread; the flare starts past the screw inserts
+                          // treble and narrows the spread; the flare starts past the screw holes
 flare_wall       = 2.5;   // load = "back": collar wall left at the front, at its thinnest
-roundover        = 3;     // load = "front": radius rounding the opening's edge into the board's front
-front_edge       = 1;     //   collar left at the very front, outside the roundover
+roundover        = 2.5;   // load = "front": radius rounding the opening's edge into the board's front
+front_edge       = 2;     //   collar left at the very front, outside the roundover
 pocket_fit       = 0.75;  // clearance all round the driver's frame in its pocket
 
 $fn = 120;
@@ -99,7 +103,8 @@ h0 = front ? -(collar_h - flange_t * d[2] - (frame_d / 2 + pocket_fit) * sn)
            : min_thickness + seat_r * sn;
 L  = h0 / d[2];
 P  = -L * d;  // the centre of the face the driver's flange sits on
-back_t = insert_depth + 3;  // front loading: solid behind the seat for the screw inserts
+back_t = seat_back;
+bolts = front && fasteners == "bolts";
 
 module seat_disc() { translate(P) aimed() cylinder(r = seat_r, h = 0.01); }
 module tunnel() { aimed() translate([0, 0, -400]) cylinder(d = opening_d + tunnel_extra, h = 800); }
@@ -153,11 +158,17 @@ module front_cuts() {
 module holes() {
   if (front) front_cuts();
   else { tunnel(); flare_cut(); }
-  // driver screws: heat-set inserts into the angled face (front loading: from the seat, backward)
+  // driver screws. Bolts: straight through the solid behind the seat, with a flat spot behind it
+  // for the washer and nut (where the plate is behind it, the flat spot is cut back through the
+  // plate so the nut can be reached). Inserts: heat-set into the angled face.
   translate(P) aimed()
     for (i = [0 : bolt_count - 1])
       rotate([0, 0, bolt_angle + i * 360 / bolt_count])
-        if (front) translate([bolt_circle_d / 2, 0, -insert_depth]) cylinder(d = insert_d, h = insert_depth + 0.01, $fn = 32);
+        if (bolts) translate([bolt_circle_d / 2, 0, 0]) {
+          translate([0, 0, -200]) cylinder(d = bolt_d, h = 200.01, $fn = 32);
+          translate([0, 0, -200 - back_t]) cylinder(d = nut_room_d, h = 200, $fn = 48);
+        }
+        else if (front) translate([bolt_circle_d / 2, 0, -insert_depth]) cylinder(d = insert_d, h = insert_depth + 0.01, $fn = 32);
         else translate([bolt_circle_d / 2, 0, -1]) cylinder(d = insert_d, h = insert_depth + 1, $fn = 32);
   // plate screws, countersunk from the back
   for (sx = [-1, 1], sy = [-1, 1])
@@ -168,7 +179,7 @@ module holes() {
 }
 
 module mount() { difference() { body(); holes(); } }
-wall = front ? bolt_circle_d / 2 - insert_d / 2 - basket_d / 2
+wall = front ? bolt_circle_d / 2 - (bolts ? bolt_d : insert_d) / 2 - basket_d / 2
              : bolt_circle_d / 2 - insert_d / 2 - (opening_d + tunnel_extra) / 2;
 if (wall < 2) echo(str("WARNING: only ", wall, " mm between the screw holes and the ", front ? "basket hole" : "sound tunnel"));
 if (front) {
@@ -178,6 +189,8 @@ if (front) {
     if (q[2] >= 0 && q[2] <= collar_h) sqrt(q[0] * q[0] + q[1] * q[1])]);
   echo(str("Collar wall beside the driver's frame: ", collar_r - reach, " mm"));
   if (collar_r - reach < 2) echo("WARNING: the frame won't pass through: make board_hole_d bigger");
+  if (collar_r - front_edge - roundover < reach) echo("WARNING: the frame's pocket cuts into the roundover: make roundover or front_edge smaller");
+  if (bolts) echo(str("Driver bolts: ", ceil((flange_t + back_t + 6) / 5) * 5, " mm long (flange ", flange_t, " + mount ", back_t, " + washer and nut)"));
   lip = P + flange_t * d;
   echo(str("Driver's lip behind the board's front: ", board_t - lip[2] - opening_d / 2 * sn, " to ", board_t - lip[2] + opening_d / 2 * sn, " mm"));
 }
