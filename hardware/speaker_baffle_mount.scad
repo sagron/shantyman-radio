@@ -110,19 +110,26 @@ module seat_disc() { translate(P) aimed() cylinder(r = seat_r, h = 0.01); }
 module tunnel() { aimed() translate([0, 0, -400]) cylinder(d = opening_d + tunnel_extra, h = 800); }
 
 collar_r = board_hole_d / 2 - collar_fit;
+// The pieces overlap a little instead of meeting on shared faces: faces that land exactly on each
+// other leave sliver triangles that slicers report as broken (non-manifold, self-intersecting).
+module plate_disc() { translate([0, 0, -plate_t + 0.5]) cylinder(r = seat_r, h = plate_t - 1); }
 module body() {
-  if (inset) cylinder(r = collar_r, h = collar_h);
+  if (inset) translate([0, 0, -1]) cylinder(r = collar_r, h = collar_h + 1);
   if (front)
-    // the block behind the seat, kept inside the collar where it's in the board
+    // the block behind the seat, kept inside the collar where it's in the board. It runs 0.3 mm
+    // past the nut flats and 0.5 mm into the pocket, so those faces are cut, not shared.
     intersection() {
       hull() {
-        translate([0, 0, -plate_t]) cylinder(r = seat_r, h = plate_t);
-        translate(P - back_t * d) aimed() cylinder(r = seat_r, h = back_t);
+        plate_disc();
+        translate(P - (back_t + 0.3) * d) aimed() cylinder(r = seat_r, h = back_t + 0.8);
       }
-      union() { translate([-500, -500, -500]) cube([1000, 1000, 500]); cylinder(r = collar_r, h = collar_h); }
+      union() {
+        translate([-500, -500, -500]) cube([1000, 1000, 499]);
+        translate([0, 0, -2]) cylinder(r = collar_r - 0.5, h = collar_h + 1.5);
+      }
     }
   else hull() {
-    translate([0, 0, -plate_t]) cylinder(r = seat_r, h = plate_t);
+    plate_disc();
     seat_disc();
   }
   translate([-plate_size / 2, -plate_size / 2, -plate_t]) cube([plate_size, plate_size, plate_t]);
@@ -144,16 +151,20 @@ module front_cuts() {
   translate(P) aimed() cylinder(r = pocket_r, h = 200);
   // the opening's wall runs from the frame to the front, then a quarter-round bends it out into
   // the board's front instead of a sharp corner
-  r_o = collar_r - front_edge - roundover;  // where the wall meets the front, before rounding
+  // the board's front. The quarter-round is a stack of short cones that share their edges exactly.
+  r_o = collar_r - front_edge - roundover;  // where the rounding starts, one radius behind the front
+  z0 = collar_h - roundover;
+  steps = 8;
+  function arc_r(k) = r_o + roundover * (1 - cos(k * 90 / steps));
+  function arc_z(k) = z0 + roundover * sin(k * 90 / steps);
   hull() {
     translate(P) aimed() cylinder(r = pocket_r, h = 0.01);
-    translate([0, 0, collar_h - 0.01]) cylinder(r = r_o, h = 1.02);
+    translate([0, 0, z0 - 0.01]) cylinder(r = r_o, h = 0.01);
   }
-  rotate_extrude($fn = 180) difference() {
-    translate([r_o, collar_h - roundover]) square([roundover, roundover + 1]);
-    translate([r_o + roundover, collar_h - roundover]) circle(r = roundover, $fn = 48);
-  }
-  translate(P) aimed() translate([0, 0, -200]) cylinder(d = basket_d, h = 200.01);
+  for (k = [0 : steps - 1])
+    translate([0, 0, arc_z(k)]) cylinder(r1 = arc_r(k), r2 = arc_r(k + 1), h = arc_z(k + 1) - arc_z(k));
+  translate([0, 0, collar_h]) cylinder(r = arc_r(steps), h = 1);
+  translate(P) aimed() translate([0, 0, -200]) cylinder(d = basket_d, h = 201);  // 1 mm into the pocket
 }
 module holes() {
   if (front) front_cuts();
@@ -165,8 +176,9 @@ module holes() {
     for (i = [0 : bolt_count - 1])
       rotate([0, 0, bolt_angle + i * 360 / bolt_count])
         if (bolts) translate([bolt_circle_d / 2, 0, 0]) {
-          translate([0, 0, -200]) cylinder(d = bolt_d, h = 200.01, $fn = 32);
-          translate([0, 0, -200 - back_t]) cylinder(d = nut_room_d, h = 200, $fn = 48);
+          translate([0, 0, -200]) cylinder(d = bolt_d, h = 201, $fn = 32);
+          // a short slot running into the basket hole, so the two meet cleanly instead of grazing
+          hull() for (x = [0, -8]) translate([x, 0, -200 - back_t]) cylinder(d = nut_room_d, h = 200, $fn = 48);
         }
         else if (front) translate([bolt_circle_d / 2, 0, -insert_depth]) cylinder(d = insert_d, h = insert_depth + 0.01, $fn = 32);
         else translate([bolt_circle_d / 2, 0, -1]) cylinder(d = insert_d, h = insert_depth + 1, $fn = 32);
