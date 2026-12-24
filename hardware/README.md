@@ -38,7 +38,8 @@ aim (a picture, not a part):
 | ![Front](img/speaker_board_front.png) | ![Driver side](img/speaker_mount_driver_side.png) | ![Board side](img/speaker_mount_board_side.png) |
 
 Cut through the right-hand driver (listener to the left): the frame sits in the angled pocket with
-its near edge at the board's front, and the opening widens from the frame to the collar's front.
+its near edge at the board's front, and the opening widens from the frame to the collar's front,
+where a 3 mm roundover bends it out into the board's front instead of a sharp corner.
 
 ![Cutaway](img/speaker_mount_cutaway.png)
 

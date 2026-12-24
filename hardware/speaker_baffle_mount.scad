@@ -72,7 +72,9 @@ collar_fit       = 0.4;   // clearance all round between the collar and the hole
 flare            = true;  // widen the sound tunnel toward the front, like a short horn: a straight
                           // tube in front of the cone (up to ~55 mm deep on one side) colours the
                           // treble and narrows the spread; the flare starts past the screw inserts
-flare_wall       = 2.5;   // collar wall left at the front, at its thinnest
+flare_wall       = 2.5;   // load = "back": collar wall left at the front, at its thinnest
+roundover        = 3;     // load = "front": radius rounding the opening's edge into the board's front
+front_edge       = 1;     //   collar left at the very front, outside the roundover
 pocket_fit       = 0.75;  // clearance all round the driver's frame in its pocket
 
 $fn = 120;
@@ -135,9 +137,16 @@ module flare_cut() {
 pocket_r = frame_d / 2 + pocket_fit;
 module front_cuts() {
   translate(P) aimed() cylinder(r = pocket_r, h = 200);
+  // the opening's wall runs from the frame to the front, then a quarter-round bends it out into
+  // the board's front instead of a sharp corner
+  r_o = collar_r - front_edge - roundover;  // where the wall meets the front, before rounding
   hull() {
     translate(P) aimed() cylinder(r = pocket_r, h = 0.01);
-    translate([0, 0, collar_h - 0.01]) cylinder(r = collar_r - flare_wall, h = 1.02);
+    translate([0, 0, collar_h - 0.01]) cylinder(r = r_o, h = 1.02);
+  }
+  rotate_extrude($fn = 180) difference() {
+    translate([r_o, collar_h - roundover]) square([roundover, roundover + 1]);
+    translate([r_o + roundover, collar_h - roundover]) circle(r = roundover, $fn = 48);
   }
   translate(P) aimed() translate([0, 0, -200]) cylinder(d = basket_d, h = 200.01);
 }
