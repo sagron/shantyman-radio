@@ -52,8 +52,9 @@ bolt_angle       = 45;    // turn the hole pattern (degrees) so the terminals po
 fasteners        = "bolts"; // load = "front": "bolts" (through the mount, nuts behind) or "inserts"
 bolt_d           = 4.5;   // clearance hole for the bolt: 4.5 for M4 or #8, 3.4 for M3, 2.4 for M2
 nut_room_d       = 12;    // flat spot behind the seat for the washer and nut, room for a nut driver
-seat_back        = 14;    // load = "front": solid behind the face the driver's flange sits on (at
-                          // 11 its back face grazed the plate's back at the basket hole: bad mesh)
+seat_back        = 16;    // load = "front": solid behind the face the driver's flange sits on. At
+                          // 16 its whole back face is behind the plate: thinner, the back face
+                          // crosses the plate's back and leaves folded or zero-area faces there
 insert_d         = 5.6;   // hole for an M4 heat-set insert (or 3.2 for a #6 screw straight in)
 insert_depth     = 8;
 

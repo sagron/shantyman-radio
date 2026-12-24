@@ -18,7 +18,7 @@ layers; print one, check it presses onto a switch snugly (raise or lower `fit`),
 the rest. Brackets: base flat on the bed.
 Speaker mounts: the collar (board side) down on the bed, with supports touching the build plate
 only (under the plate, and the angled seat inside the pocket); 4 perimeters, 30%+ infill,
-M4 x 25 bolts through the mount for the driver, with washers and nuts behind (or `fasteners =
+M4 x 30 bolts through the mount for the driver, with washers and nuts behind (or `fasteners =
 "inserts"` for heat-set inserts), foam gasket tape between the plate and the board and under
 the driver's flange. The angle is worked out from where you sit (the render prints it). The
 Philco's speaker board has the original speaker's 10.75" hole, so cut a new board the same size
