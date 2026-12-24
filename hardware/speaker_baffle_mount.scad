@@ -52,7 +52,8 @@ bolt_angle       = 45;    // turn the hole pattern (degrees) so the terminals po
 fasteners        = "bolts"; // load = "front": "bolts" (through the mount, nuts behind) or "inserts"
 bolt_d           = 4.5;   // clearance hole for the bolt: 4.5 for M4 or #8, 3.4 for M3, 2.4 for M2
 nut_room_d       = 12;    // flat spot behind the seat for the washer and nut, room for a nut driver
-seat_back        = 11;    // load = "front": solid behind the face the driver's flange sits on
+seat_back        = 14;    // load = "front": solid behind the face the driver's flange sits on (at
+                          // 11 its back face grazed the plate's back at the basket hole: bad mesh)
 insert_d         = 5.6;   // hole for an M4 heat-set insert (or 3.2 for a #6 screw straight in)
 insert_depth     = 8;
 
@@ -112,7 +113,7 @@ module tunnel() { aimed() translate([0, 0, -400]) cylinder(d = opening_d + tunne
 collar_r = board_hole_d / 2 - collar_fit;
 // The pieces overlap a little instead of meeting on shared faces: faces that land exactly on each
 // other leave sliver triangles that slicers report as broken (non-manifold, self-intersecting).
-module plate_disc() { translate([0, 0, -plate_t + 0.5]) cylinder(r = seat_r, h = plate_t - 1); }
+module plate_disc() { translate([0, 0, -plate_t + 1.5]) cylinder(r = seat_r, h = plate_t - 2); }
 module body() {
   if (inset) translate([0, 0, -1]) cylinder(r = collar_r, h = collar_h + 1);
   if (front)
@@ -178,7 +179,7 @@ module holes() {
         if (bolts) translate([bolt_circle_d / 2, 0, 0]) {
           translate([0, 0, -200]) cylinder(d = bolt_d, h = 201, $fn = 32);
           // a short slot running into the basket hole, so the two meet cleanly instead of grazing
-          hull() for (x = [0, -8]) translate([x, 0, -200 - back_t]) cylinder(d = nut_room_d, h = 200, $fn = 48);
+          hull() for (x = [0, -8]) translate([x, 0, -200 - back_t]) cylinder(d = nut_room_d, h = 200, $fn = 40);
         }
         else if (front) translate([bolt_circle_d / 2, 0, -insert_depth]) cylinder(d = insert_d, h = insert_depth + 0.01, $fn = 32);
         else translate([bolt_circle_d / 2, 0, -1]) cylinder(d = insert_d, h = insert_depth + 1, $fn = 32);

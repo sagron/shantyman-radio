@@ -49,7 +49,7 @@ Command line:
 ```
 openscad -o switch_plate.stl -D key_pitch=24.5 switch_plate.scad
 openscad -o stem_cap.stl -D 'style="socket"' -D pusher_h=9 stem_cap.scad
-openscad -o speaker_baffle_mount_right.stl -D 'side="right"' -D speaker_height=380 -D ear_height=1050 speaker_baffle_mount.scad
-openscad -o speaker_baffle_mount_left.stl -D 'side="left"' -D speaker_height=380 -D ear_height=1050 speaker_baffle_mount.scad
+openscad --export-format binstl -o speaker_baffle_mount_right.stl -D 'side="right"' -D speaker_height=380 -D ear_height=1050 speaker_baffle_mount.scad
+openscad --export-format binstl -o speaker_baffle_mount_left.stl -D 'side="left"' -D speaker_height=380 -D ear_height=1050 speaker_baffle_mount.scad
 openscad -o speaker_board_pattern.svg -D 'part="board"' speaker_baffle_mount.scad
 ```
