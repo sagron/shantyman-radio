@@ -1,0 +1,4 @@
+FM|103200|Rádio Telefonia do Alentejo 103.2|Rádio Telefonia do Alentejo 103.2||PT|38.57080|-7.90930|0|Unlimited|337cb1bb-4f32-478b-80c6-8cdbd0f39c37
+FM|104500|Rádio Voz da Planície 104.5|Rádio Voz da Planície 104.5||PT|38.01600|-7.86580|0|Unlimited|d4211acb-8ae8-4eb0-919c-bfbd8a62c26e|news
+FM|92800|Rádio Planície 92.8|Rádio Planície 92.8||PT|38.14100|-7.45010|0|Unlimited|2aeead6b-d32e-4e47-ac67-b45c7d867077
+FM|93800|Rádio Borba 93.8|Rádio Borba 93.8||PT|38.80630|-7.45480|0|Unlimited|57562bd9-c94e-4d38-8d5b-14dd71f36067

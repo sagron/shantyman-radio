@@ -1,0 +1,2 @@
+FM|106800|Rinse FM|Rinse FM|London Borough of Tower Hamlets|GB|51.51000|-0.00611|0|Unlimited|b8634a5a-6a46-432c-bc01-f1e3a3c4b2bf
+FM|91800|Hayes FM 91.8|Hayes FM 91.8||GB|51.61746|-0.37628|0|Unlimited|69b780d6-85c1-4124-ab9a-2a62fb0d5641

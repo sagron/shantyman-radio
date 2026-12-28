@@ -1,0 +1,10 @@
+FM|100800|Ashkadar Radio|Ashkadar Radio|Ufa|RU|54.72611|55.94750|0|Unlimited
+FM|103300|Ashkadar Radio|Ashkadar Radio|Ufa|RU|54.72611|55.94750|0|Unlimited
+FM|103800|Ashkadar Radio|Ashkadar Radio|Ufa|RU|54.72611|55.94750|0|Unlimited
+FM|104100|Ashkadar Radio|Ashkadar Radio|Ufa|RU|54.72611|55.94750|0|Unlimited
+FM|104200|Ashkadar Radio|Ashkadar Radio|Ufa|RU|54.72611|55.94750|0|Unlimited
+FM|105500|Yuldash Radio|Yuldash Radio|Ufa|RU|54.72611|55.94750|0|Unlimited|5492d856-58a2-4060-b913-e30f3f81afa5|pop
+FM|105600|Ashkadar Radio|Ashkadar Radio|Ufa|RU|54.72611|55.94750|0|Unlimited
+FM|66880|Ashkadar Radio|Ashkadar Radio|Ufa|RU|54.72611|55.94750|0|Unlimited
+FM|68240|Радио России — Башкортостан|Радио России — Башкортостан|Ufa|RU|54.72611|55.94750|0|Unlimited
+FM|88500|Ashkadar Radio|Ashkadar Radio|Ufa|RU|54.72611|55.94750|0|Unlimited

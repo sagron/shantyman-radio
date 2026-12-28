@@ -1,0 +1,2 @@
+FM|101900|Karadenizim FM 101.9|Karadenizim FM 101.9||TR|40.18850|29.06100|0|Unlimited|b14b0a21-921a-4573-8b34-d20ba570ee8a|news
+FM|94800|Radyo Güneş 94.8 FM|Radyo Güneş 94.8 FM||TR|40.07980|29.50941|0|Unlimited|ffd62be1-3cbb-4214-9348-c34b722efb78|pop

@@ -1,0 +1,5 @@
+FM|103100|Radio Bor 103.1 FM|Radio Bor 103.1 FM||RS|44.07490|22.09590|0|Unlimited|55c53c9d-1d1f-4c0f-abd3-d8a62c1a912e
+FM|107700|Cool Radio Opovo 107.7|Cool Radio Opovo 107.7||RS|45.05220|20.43030|0|Unlimited|4b28ceaa-0aed-4f32-bced-f08821304709
+FM|88300|Naxi City Radio Subotica 88.3|Naxi City Radio Subotica 88.3||RS|46.10030|19.66560|0|Unlimited|7593e4ec-12d2-434f-a1eb-b6eaeed53214
+FM|92200|Rubin Plus Radio 92.2 FM|Rubin Plus Radio 92.2 FM||RS|43.58330|21.33330|0|Unlimited|b6437e54-9847-44e8-a163-b8bbd85e8c79
+FM|94800|Pallas Radio 94.8 FM|Pallas Radio 94.8 FM||RS|44.01650|21.00590|0|Unlimited|6604d002-5091-4bd6-ab4d-152552c91d17

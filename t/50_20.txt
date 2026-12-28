@@ -1,0 +1,2 @@
+FM|89000|Radio Centrum 89.0 FM Rzeszów|Radio Centrum 89.0 FM Rzeszów||PL|50.02000|21.98340|0|Unlimited|5d0fecef-32b6-446f-b7df-d54c27cc0f25|pop,rock
+FM|98100|ESKA Tarnów 98.1 FM|ESKA Tarnów 98.1 FM||PL|50.01150|20.98279|0|Unlimited|43b1b57d-304d-4b8e-bdd7-ed73b66a7602

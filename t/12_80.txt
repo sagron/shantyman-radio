@@ -1,0 +1,9 @@
+FM|101400|FM Rainbow 101.4 Chennai|FM Rainbow 101.4 Chennai||IN|13.06496|80.25825|0|Unlimited|e8dc002e-d989-468c-86b3-f0a4bd0857d0
+FM|104800|Chennai Live , Chennai|Chennai Live , Chennai|Chennai|IN|13.08250|80.27500|0|Unlimited|d6878d7f-56f9-4cdb-93a6-8b069ef0a51c|talk
+FM|106400|Hello FM , Chennai|Hello FM , Chennai|Chennai|IN|13.08250|80.27500|0|Unlimited|577b5acc-a005-4d7b-8f15-62d729878dc3
+FM|91100|Radio City, Chennai|Radio City, Chennai|Chennai|IN|13.08250|80.27500|0|Unlimited|581375b5-583e-487e-9330-5aa0a79ce4bf
+FM|91900|Fever FM, Chennai|Fever FM, Chennai|Chennai|IN|13.08250|80.27500|0|Unlimited
+FM|92700|Big FM, Chennai|Big FM, Chennai|Chennai|IN|13.08250|80.27500|0|Unlimited
+FM|93500|Suryan FM 93.5, Chennai|Suryan FM 93.5, Chennai|Chennai|IN|13.08250|80.27500|0|Unlimited|09d3ae8f-61d0-462a-b7b8-8584ea852afa
+FM|94300|94.3 Radio One, Chennai|94.3 Radio One, Chennai|Chennai|IN|13.08250|80.27500|0|Unlimited
+FM|98300|Radio Mirchi, Chennai|Radio Mirchi, Chennai|Chennai|IN|13.08250|80.27500|0|Unlimited|d043ea2a-fedb-4c2e-ba93-93609352aa00

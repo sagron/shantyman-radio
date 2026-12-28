@@ -1,0 +1,4 @@
+FM|102800|adio Hereti FM 102.8 / რადიო ჰერეთი|adio Hereti FM 102.8 / რადიო ჰერეთი||GE|41.82152|46.27716|0|Unlimited|1b66ca8c-cf44-4c51-b4f5-9571406a27ab|news,pop
+FM|107500|WRUU 107.5 FM|WRUU 107.5 FM||GE|42.31540|43.35690|0|Unlimited|312bf772-e9bc-4bde-89f6-30134007ff39
+FM|93500|Radio Tbilisi FM 93.5 / რადიო თბილისი|Radio Tbilisi FM 93.5 / რადიო თბილისი||GE|41.69583|44.78503|0|Unlimited|6a7705c8-4ce1-4880-8ea5-c2510ff8c7b8|news,pop
+FM|93500|South 93.5|South 93.5||GE|42.31540|43.35690|0|Unlimited|bddf89f6-f350-447a-b574-e3c3b80de540

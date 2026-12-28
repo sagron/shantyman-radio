@@ -1,0 +1,2 @@
+FM|95100|LA VOZ DEL VALLE 95.1 (San Quintín) - 95.1 FM - XHSQB-FM - I|LA VOZ DEL VALLE 95.1 (San Quintín) - 95.1 FM - XHSQB-FM - I||MX|30.56193|-115.93932|0|Unlimited|963fff50-a04e-4cd3-96a7-fa6c477b212f|public
+FM|98300|LA CHULA 98.3 (San Quintín) - 98.3 FM - XHBAJA-FM - Grupo Uv|LA CHULA 98.3 (San Quintín) - 98.3 FM - XHBAJA-FM - Grupo Uv||MX|30.56276|-115.93816|0|Unlimited|3988fdf9-d4f3-477e-9971-631bef427219|latin
